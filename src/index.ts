@@ -22,6 +22,7 @@ import {
 import { type AuthOptions, resolveAuth } from "./auth.js";
 
 export type { AuthMode, AuthOptions } from "./auth.js";
+export type { Context } from "@resonatehq/sdk";
 
 function isUrl(str: string): boolean {
   try {
@@ -220,11 +221,12 @@ export class Resonate {
         const status = await core.onMessage(body);
 
         // Core drops messages with an unexpected kind (returns undefined)
-        // rather than asserting. The isExecuteMsg guard above makes this
-        // unreachable in practice, but mirror it as a client error.
+        // rather than asserting. The isExecuteMsg guard above accepts exactly
+        // the kinds Core executes, so reaching this branch means the two
+        // checks have diverged — a fault in this adapter, not the caller.
         if (status === undefined) {
-          return res.status(400).json({
-            error: "Request body must be a valid execute message.",
+          return res.status(500).json({
+            error: "Accepted message was dropped by the execution core.",
           });
         }
 
