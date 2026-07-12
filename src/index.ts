@@ -219,6 +219,15 @@ export class Resonate {
 
         const status = await core.onMessage(body);
 
+        // Core drops messages with an unexpected kind (returns undefined)
+        // rather than asserting. The isExecuteMsg guard above makes this
+        // unreachable in practice, but mirror it as a client error.
+        if (status === undefined) {
+          return res.status(400).json({
+            error: "Request body must be a valid execute message.",
+          });
+        }
+
         if (status.kind === "done") {
           return res.status(200).json({ status: "completed" });
         }

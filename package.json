@@ -1,6 +1,6 @@
 {
   "name": "@resonatehq/gcp",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Resonate FaaS handler for Google Cloud Functions (TypeScript)",
   "repository": {
     "url": "https://github.com/resonatehq/resonate-faas-gcp-ts"
@@ -32,7 +32,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@resonatehq/sdk": "^0.10.0",
+    "@resonatehq/sdk": "^0.11.2",
     "google-auth-library": "^10.6.2"
   }
 }
