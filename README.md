@@ -35,7 +35,7 @@ resonate.register("countdown", function* countdown(ctx: Context, n: number): Gen
 });
 
 // Export as a Google Cloud Functions HTTP handler
-export const handler = resonate.httpHandler();
+export const handler = resonate.handlerHttp();
 ```
 
 Deploy this as a Google Cloud Function with an HTTP trigger. The Resonate Server will call your handler to invoke and resume durable functions.
